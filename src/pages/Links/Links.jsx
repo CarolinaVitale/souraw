@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaAddressCard, FaInstagram, FaTiktok, FaArrowRight, FaShoppingBag, FaHeart, FaEtsy } from 'react-icons/fa';
+import { FaInstagram, FaTiktok, FaShoppingBag, FaHeart } from 'react-icons/fa';
 import BrandSticker from '../../components/BrandSticker/BrandSticker';
 import '../../styles/journal.css';
 import './Links.css';
+import LinkList from './LinkList';
+import { etsyLink, contactLink } from './sharedLinks';
 import JournalMasthead from '../../components/JournalMasthead/JournalMasthead';
 import JournalMarker from '../../components/JournalMarker/JournalMarker';
 import useInViewOnce from '../../hooks/useInViewOnce';
@@ -12,8 +14,8 @@ import { AMAZON_STOREFRONT_URL } from '../../data/amazonStorefront';
 const destinations = [
     { to: '/orders', title: 'ORDERS', emphasis: 'ORDERS', description: 'Your next sourdough obsession starts here.', icon: FaShoppingBag, color: 'red' },
     { href: AMAZON_STOREFRONT_URL, external: true, title: 'Amazon Storefront', description: 'The tools & little things we love.', icon: FaHeart, color: 'yellow' },
-    { href: 'https://souraw.etsy.com', external: true, title: 'Shop on ETSY', emphasis: 'ETSY', description: 'Visit our SOURAW shop on Etsy.', icon: FaEtsy, color: 'cream' },
-    { href: '/souraw.vcf', download: 'SOURAW.vcf', title: 'Save our CONTACT', emphasis: 'CONTACT', description: 'Keep SOURAW a tap away.', icon: FaAddressCard, color: 'cream' },
+    etsyLink,
+    contactLink,
 ];
 
 const munbynLinks = [
@@ -58,19 +60,7 @@ export default function Links() {
                     </ul>
                 </section>
 
-                <nav className="souraw-links-list" aria-label="Explore SOURAW">
-                    {destinations.map(({ to, href, download, external, title, emphasis, description, icon: Icon, color }, index) => {
-                        const content = <>
-                            <span className="souraw-links-number" aria-hidden="true">0{index + 1}</span>
-                            <span className="souraw-links-icon"><Icon aria-hidden="true" /></span>
-                            <span className="souraw-links-label"><strong>{emphasis ? <>{title.slice(0, title.indexOf(emphasis))}<span className="souraw-links-emphasis">{emphasis}</span></> : title}</strong><span>{description}</span></span>
-                            <FaArrowRight className="souraw-links-arrow" aria-hidden="true" />
-                        </>;
-                        const className = `souraw-links-card souraw-links-card--${color}`;
-                        return to ? <Link key={title} to={to} className={className}>{content}</Link> :
-                            <a key={title} href={href} download={download} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className={className}>{content}</a>;
-                    })}
-                </nav>
+                <LinkList items={destinations} label="Explore SOURAW" numbered />
 
                 <section className="souraw-links-social" aria-labelledby="souraw-social-title">
                     <h2 id="souraw-social-title">Follow the good stuff</h2>
