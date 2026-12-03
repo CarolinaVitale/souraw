@@ -13,6 +13,55 @@
     margin: 0 auto;
 }
 
+.souraw-links-page.studio-links-page {
+    --studio-links-accent: #996aad;
+    padding-top: 100px;
+    padding-inline: 0;
+}
+
+.studio-links-page .souraw-links-shell {
+    width: calc(100% - clamp(44px, 8vw, 64px));
+}
+
+.studio-links-page .souraw-links-icon,
+.studio-links-page .souraw-links-home {
+    color: var(--studio-links-accent);
+}
+
+.studio-links-intro {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3vw, 24px);
+    margin-bottom: 32px;
+    padding-top: clamp(16px, 3vw, 28px);
+}
+
+.studio-links-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.studio-links-intro h1 {
+    margin: 0;
+    font-size: clamp(24px, 5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.studio-links-logo {
+    display: block;
+    flex: none;
+    width: clamp(76px, 18vw, 116px);
+    height: auto;
+}
+
+.studio-links-intro p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
 .souraw-links-masthead {
     margin-bottom: 32px;
 }
