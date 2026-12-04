@@ -176,11 +176,23 @@
     .sk {
         margin: 0;
         padding-top: 2rem;
-        padding-bottom: 4.5rem;
+    }
+
+    .sk-stage {
+        margin-left: 0;
+        padding-left: 0;
+        min-height: 680px;
+        margin-bottom: -160px;
     }
 
     .sk-heading {
         padding-bottom: 3rem;
+    }
+
+    .sk::before {
+        top: 60%;
+        font-size: clamp(7rem, 31vw, 11rem);
+        -webkit-text-stroke-width: 1.5px;
     }
 
     .sk-kicker {
@@ -191,54 +203,39 @@
         font-size: clamp(3rem, 13vw, 4.5rem);
     }
 
-    .sk-stage {
-        min-height: clamp(500px, 124vw, 560px);
+    .sk-item:nth-of-type(5) {
+        top: 70% !important;
+        left: 85% !important;
     }
 
-    .sk-centerWrap {
-        width: 34%;
+    .sk-item:nth-of-type(2) {
+        top: 20% !important;
+        left: 40% !important;
     }
 
-    .sk-item {
-        width: 32%;
-        transform: none;
+    .sk-item:nth-of-type(3) {
+        top: 25% !important;
+        left: 85% !important;
     }
 
-    .sk-item.sk-left {
-        left: 0 !important;
+    .sk-item:nth-of-type(4) {
+        top: 70% !important;
+        left: 40% !important;
     }
 
-    .sk-item.sk-right {
-        left: auto !important;
-        right: 0;
+    .sk-arrow-lighter {
+        transform: scaleY(-1) translate(-10px, 160px) rotate(70deg) !important;
     }
 
-    .sk-text {
-        width: auto;
-        overflow-wrap: break-word;
+    .sk-arrow-energy {
+        transform: scaleX(-1) translate(-120px, -160px) rotate(100deg) !important;
     }
 
-    .sk-title,
-    .sk-desc {
-        font-size: clamp(13px, 2.5vw, 16px);
+    .sk-arrow-digest {
+        transform: translate(0px, 20px) rotate(17deg) !important;
     }
 
-    .sk-desc {
-        display: block;
-        max-width: none;
-    }
-
-    .sk-arrowWrap {
-        display: flex;
-        margin-top: 0.45rem;
-    }
-
-    .sk-left .sk-arrowWrap {
-        justify-content: flex-end;
-    }
-
-    .sk-arrow {
-        width: calc(var(--aw) * 0.48);
-        transform: rotate(var(--ar));
+    .sk-arrow-noadd {
+        transform: translate(120px, 0px) rotate(-10deg) !important;
     }
 }
