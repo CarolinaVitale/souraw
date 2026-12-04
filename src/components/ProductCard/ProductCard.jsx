@@ -14,6 +14,7 @@ const ProductCard = ({
     prices,
     available,
     badge,
+    seasonLabel,
     number,
 }) => {
     const productSize = size || weight;
@@ -39,6 +40,7 @@ const ProductCard = ({
                     <h3 className="product-name">{name}</h3>
                     {productSize && <span className="product-weight">{productSize}</span>}
                 </div>
+                {seasonLabel && <span className="product-weight">{seasonLabel}</span>}
 
                 {description && (
                     <p className="product-description">{description}</p>

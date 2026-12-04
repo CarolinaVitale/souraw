@@ -6,14 +6,18 @@ import Ribbon from '../components/Ribbon/Ribbon';
 // import HomeStarterFeature from '../components/HomeConversion/HomeStarterFeature';
 // import HomePathways from '../components/HomeConversion/HomePathways';
 import HomeInstagramFeed from '../components/HomeConversion/HomeInstagramFeed';
+import HomePanDeJamon from '../components/HomeConversion/HomePanDeJamon';
+import useDecemberInTampa from '../hooks/useDecemberInTampa';
 import Founder from '../components/Founder/Founder';
 import ChoosingUs from '../components/ChoosingUs/ChoosingUs';
 
 const Home = () => {
+    const inDecember = useDecemberInTampa();
     return (
         <>
             <Hero />
             <div id="home-after-hero">
+                {inDecember && <HomePanDeJamon />}
                 <Ribbon />
             </div>
             <Founder />

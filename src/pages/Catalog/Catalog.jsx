@@ -6,6 +6,7 @@ import "../../styles/journal.css";
 import "./Catalog.css";
 import JournalMasthead from "../../components/JournalMasthead/JournalMasthead";
 import useInViewOnce from "../../hooks/useInViewOnce";
+import useDecemberInTampa from "../../hooks/useDecemberInTampa";
 
 /* Scroll-reveal wrapper: adds .journal-reveal, then .is-inview once. */
 function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
@@ -18,6 +19,7 @@ function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
 }
 
 const Catalog = () => {
+    const inDecember = useDecemberInTampa();
     const catalogTitles = {
         wildLoaves: "Crust & Crumb",
         slowCravings: "Slow Cravings",
@@ -29,7 +31,8 @@ const Catalog = () => {
         .map((category) => ({
             ...category,
             products: getProductsByCategory(category.id).filter(
-                (product) => product.available !== false && product.badge !== "Coming Soon"
+                (product) => product.available !== false && product.badge !== "Coming Soon" &&
+                    (!product.seasonLabel || inDecember)
             ),
         }))
         .filter((category) => category.products.length > 0);

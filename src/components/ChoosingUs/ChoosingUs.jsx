@@ -128,7 +128,7 @@ export default function Ingredients() {
                                     alt=""
                                     aria-hidden="true"
                                     style={{
-                                        width: `${it.arrow.w}px`,
+                                        "--aw": `${it.arrow.w}px`,
                                         "--ax": `${it.arrow.x}px`,
                                         "--ay": `${it.arrow.y}px`,
                                         "--ar": `${it.arrow.rot}deg`,

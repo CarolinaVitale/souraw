@@ -32,6 +32,14 @@ test('correctly prices cookie variants', () => {
   assert.equal(validateOrder(order([{ id: 'cookies-sweet', size: 'Box of 24', quantity: 3 }])).total, 10800);
 });
 
+test('Pan de Jamón costs $32 and follows December in Tampa', () => {
+  const pan = { id: 'pan-de-jamon', size: '1 loaf', quantity: 1 };
+  assert.throws(() => validateOrder(order([pan]), new Date('2026-12-01T04:59:59Z')));
+  assert.equal(validateOrder(order([pan]), new Date('2026-12-01T05:00:00Z')).total, 3200);
+  assert.equal(validateOrder(order([pan]), new Date('2027-01-01T04:59:59Z')).total, 3200);
+  assert.throws(() => validateOrder(order([pan]), new Date('2027-01-01T05:00:00Z')));
+});
+
 test('backend catalog matches the published featured product prices', () => {
   const source = fs.readFileSync(`${__dirname}/../src/data/products.js`, 'utf8');
   const { products, fourCookieBagPrices } = vm.runInNewContext(

@@ -5,6 +5,7 @@ const catalog = [
   ['5-roots-bread', '5 Roots', '1.1kg', 1600],
   ['focaccia-1kg', 'Focaccia', '1kg', 1400],
   ['cachitos-bread', 'CACHITOS', '8 pcs', 4000],
+  ['pan-de-jamon', 'Pan de Jamón', '1 loaf', 3200],
   ['mini-croissants', 'Butter Rolls', '16 pcs', 1200],
   ['sandwich-loaf', 'Sandwich Loaf', '1kg', 800],
   ['sweet-milk-rolls', 'Sweet Milk Buns', '6 pcs', 1000],
@@ -17,7 +18,9 @@ const catalog = [
 ];
 
 // Never accept names, prices or totals supplied by the browser.
-function validateOrder(data) {
+const tampaMonth = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' });
+
+function validateOrder(data, now = new Date()) {
   if (!data || !Array.isArray(data.items) || !data.items.length || data.items.length > 30) {
     throw new Error('Choose between 1 and 30 items.');
   }
@@ -28,6 +31,9 @@ function validateOrder(data) {
       throw new Error('An item is unavailable or its quantity is invalid.');
     }
     const [id, name, size, unitAmount] = match;
+    if (id === 'pan-de-jamon' && tampaMonth.format(now) !== '12') {
+      throw new Error('Pan de Jamón is available only in December.');
+    }
     const key = `${id}:${size}`;
     if (seen.has(key)) throw new Error('Duplicate item.');
     seen.add(key);

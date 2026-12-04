@@ -258,6 +258,59 @@
 .price-badge.coming-soon { background: var(--color-gray-dark); }
 .price-badge-static { position: static; align-self: flex-start; margin-bottom: 0.8rem; }
 
+#pan-de-jamon {
+    grid-column: span 2;
+    scroll-margin-top: 128px;
+}
+
+#pan-de-jamon .price-image-wrap {
+    aspect-ratio: 16 / 10;
+}
+
+#pan-de-jamon .price-image {
+    object-position: center 56%;
+}
+
+#pan-de-jamon::before {
+    content: "";
+    position: absolute;
+    z-index: 8;
+    top: -0.65rem;
+    left: 50%;
+    width: 5.5rem;
+    height: 1.6rem;
+    background: rgba(247, 145, 195, 0.62);
+    transform: translateX(-50%) rotate(-4deg);
+    pointer-events: none;
+}
+
+.price-holiday-sticker {
+    position: absolute;
+    z-index: 9;
+    top: -0.85rem;
+    right: 0.9rem;
+    padding: 0.35rem 0.65rem;
+    border: 2px solid currentColor;
+    background: var(--color-yellow);
+    box-shadow: 4px 4px 0 currentColor;
+    font-size: 0.67rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    transform: rotate(3deg);
+}
+
+#pan-de-jamon .price-button { min-height: 44px; }
+
+@media (max-width: 640px) {
+    #pan-de-jamon { grid-column: auto; }
+    #pan-de-jamon .price-image-wrap { aspect-ratio: 4 / 3; }
+}
+
+.price-season-details > p {
+    margin: 0.5rem 0 0;
+    line-height: 1.5;
+}
+
 .price-content {
     display: flex;
     flex: 1;

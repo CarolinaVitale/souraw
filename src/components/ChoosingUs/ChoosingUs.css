@@ -139,6 +139,7 @@
 
 .sk-arrow {
     display: block;
+    width: var(--aw);
     opacity: 1;
     transform: translate(var(--ax), var(--ay)) rotate(var(--ar));
 }
@@ -190,50 +191,54 @@
         font-size: clamp(3rem, 13vw, 4.5rem);
     }
 
-    /* Phone: bread photo on top, the four benefits below in a 2x2 grid.
-       Inline left/top positions from the desktop layout are neutralised. */
-
     .sk-stage {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.8rem 1.1rem;
-        min-height: 0;
-        margin: 0;
-        padding: 0;
+        min-height: clamp(500px, 124vw, 560px);
     }
 
     .sk-centerWrap {
-        position: static;
-        grid-column: 1 / -1;
-        width: min(78%, 320px);
-        margin: 0 auto 0.6rem;
-        transform: none;
+        width: 34%;
     }
 
     .sk-item {
-        position: static;
-        width: auto;
-        left: auto !important;
-        top: auto !important;
+        width: 32%;
         transform: none;
-        text-align: left;
+    }
+
+    .sk-item.sk-left {
+        left: 0 !important;
+    }
+
+    .sk-item.sk-right {
+        left: auto !important;
+        right: 0;
     }
 
     .sk-text {
         width: auto;
+        overflow-wrap: break-word;
     }
 
-    .sk-title {
-        font-size: 1rem;
+    .sk-title,
+    .sk-desc {
+        font-size: clamp(13px, 2.5vw, 16px);
     }
 
     .sk-desc {
         display: block;
         max-width: none;
-        font-size: 0.875rem;
     }
 
     .sk-arrowWrap {
-        display: none;
+        display: flex;
+        margin-top: 0.45rem;
+    }
+
+    .sk-left .sk-arrowWrap {
+        justify-content: flex-end;
+    }
+
+    .sk-arrow {
+        width: calc(var(--aw) * 0.48);
+        transform: rotate(var(--ar));
     }
 }

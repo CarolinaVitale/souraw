@@ -1,20 +1,21 @@
 import BrandSticker from '../../components/BrandSticker/BrandSticker';
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Clock, MapPin, ShoppingBag, ArrowUpRight } from "@phosphor-icons/react";
 import "../../styles/journal.css";
 import "./Prices.css";
-import { products, fourCookieBagPrices } from "../../data/products";
+import { products, fourCookieBagPrices, panDeJamon } from "../../data/products";
 import { useCart } from "../../context/CartContext";
 import cookieBagImage from "../../assets/prices/four-cookie-bag.jpg";
 import spoonableCookieImage from "../../assets/prices/spoonable-cookie.jpg";
 import pistachioTiramisuImage from "../../assets/prices/pistachio-tiramisu.jpg";
 import singleCookieImage from "../../assets/prices/chocolate-chip-single.jpg";
 import chocolateObsessionImage from "../../assets/prices/chocolate-obsession.jpg";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { openContactDrawer } from "../../utils/contactDrawer";
 import useInViewOnce from "../../hooks/useInViewOnce";
 import { getPickupInfo } from "../../utils/pickupDate";
 import { FEATURED_SWEET_IDS } from "../../data/orderCategories";
+import useDecemberInTampa from "../../hooks/useDecemberInTampa";
 
 /* Scroll-reveal wrapper: adds .journal-reveal, then .is-inview once. */
 function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
@@ -52,11 +53,21 @@ const newSweets = [
 
 const Prices = ({ sweets = false }) => {
     const { addToCart } = useCart();
+    const inDecember = useDecemberInTampa();
+    const { hash } = useLocation();
     // Holiday / vacation notice for the order note (config/pickupSchedule.js).
     const pickupInfo = getPickupInfo();
     // Pauses apply to every order; closed/moved Thursdays only to sourdough pickups.
     const scheduleNotice = !pickupInfo.open || (pickupInfo.special && !sweets) ? pickupInfo.message : null;
     const [addedMessage, setAddedMessage] = useState("");
+
+    useEffect(() => {
+        if (sweets || !inDecember || hash !== `#${panDeJamon.id}`) return;
+        const frame = requestAnimationFrame(() => {
+            document.getElementById(panDeJamon.id)?.scrollIntoView({ behavior: "instant" });
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [hash, inDecember, sweets]);
 
     const formatUSD = (price) =>
         Number(price).toLocaleString("en-US", {
@@ -64,12 +75,16 @@ const Prices = ({ sweets = false }) => {
             currency: "USD",
         });
 
-    const featuredProducts = products.filter((product) => product.featured && sweetIds.has(product.id) === sweets);
+    const featuredProducts = products.filter((product) => product.featured &&
+        sweetIds.has(product.id) === sweets && (!product.seasonLabel || inDecember));
 
     const sweetOrder = ["cookies-sweet", "snickerdoodles-sweet", "four-cookie-bag", "single-cookie", "spoonable-cookie", "tiramisu-sweet", "pistachio-tiramisu", "chocolate-obsession"];
     const displayedProducts = sweets
         ? [...featuredProducts, ...newSweets].sort((a, b) => sweetOrder.indexOf(a.id) - sweetOrder.indexOf(b.id))
-        : featuredProducts;
+        : [
+            ...featuredProducts.filter((product) => product.id === panDeJamon.id),
+            ...featuredProducts.filter((product) => product.id !== panDeJamon.id),
+        ];
 
     const getBadgeClass = (badge) => {
         if (!badge) return "";
@@ -137,11 +152,15 @@ const Prices = ({ sweets = false }) => {
                 <div className="prices-grid">
                     {displayedProducts.map((product, index) => !newSweets.includes(product) ? (
                         <article
+                            id={product.id === panDeJamon.id ? product.id : undefined}
                             className={`price-card price-card-${(index % 4) + 1} ${
                                 product.badge === "Coming Soon" ? "is-coming-soon" : ""
                             }`}
                             key={`${product.id}-${index}`}
                         >
+                            {product.id === panDeJamon.id && (
+                                <span className="price-holiday-sticker">HOLIDAY SPECIAL</span>
+                            )}
                             {product.priceImage && (
                                 <div className="price-image-wrap">
                                     <img src={product.priceImage} alt={product.name} className="price-image" />
@@ -161,6 +180,12 @@ const Prices = ({ sweets = false }) => {
                                 )}
 
                                 <h3>{product.name}</h3>
+                                {product.seasonLabel && (
+                                    <div className="price-season-details">
+                                        <span className="price-size">{product.seasonLabel}</span>
+                                        <p>{product.description}</p>
+                                    </div>
+                                )}
 
                                 {product.prices ? (
                                     <div className="multi-prices">

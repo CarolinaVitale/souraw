@@ -1,3 +1,19 @@
+export const panDeJamon = {
+    id: "pan-de-jamon",
+    category: "slowCravings",
+    name: "Pan de Jamón",
+    size: "1 loaf",
+    priceUSD: 32,
+    description: "Venezuela's Christmas classic, made the slow way. Naturally fermented dough rolled with 400 g of ham, 150 g of bacon, olives and raisins.",
+    ingredients: "Sourdough, ham, bacon, olives, raisins.",
+    catalogImage: require("../assets/prices/pan-de-jamon-slice.webp"),
+    priceImage: require("../assets/prices/pan-de-jamon-slice.webp"),
+    secondImage: require("../assets/prices/pan-de-jamon-loaf.webp"),
+    featured: true,
+    badge: "New",
+    seasonLabel: "December only",
+};
+
 export const products = [
     {
         id: "classic-bread",
@@ -104,6 +120,7 @@ export const products = [
         featured: true,
         badge: "New",
     },
+    panDeJamon,
     {
         id: "mini-croissants",
         category: "slowCravings",

@@ -1,0 +1,137 @@
+.home-jamon {
+    background: var(--color-bg);
+    color: var(--color-gray-dark);
+    padding: clamp(2.5rem, 6vw, 5rem) 6vw;
+}
+
+.home-jamon-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    max-width: 1240px;
+    margin: clamp(2.5rem, 6vw, 5rem) auto 0;
+}
+
+.home-jamon-photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    align-items: start;
+    padding: 0 3%;
+}
+
+.home-jamon-slice {
+    grid-area: 1 / 1 / 3 / 9;
+    z-index: 1;
+}
+
+.home-jamon-loaf {
+    grid-area: 1 / 7 / 2 / 13;
+    margin-top: 28%;
+}
+
+.home-jamon-photos .journal-polaroid > img {
+    aspect-ratio: 4 / 5;
+}
+
+.home-jamon-new {
+    position: absolute;
+    z-index: 2;
+    top: 64%;
+    left: 61%;
+    padding: .4rem .8rem;
+    border: 2px solid currentColor;
+    background: var(--color-yellow);
+    box-shadow: 4px 4px 0 currentColor;
+    font-weight: 900;
+    transform: rotate(-8deg);
+}
+
+.home-jamon-hand {
+    margin: 0 0 1rem;
+    color: var(--color-red);
+    font: clamp(1.5rem, 3vw, 2.35rem)/1.1 "Biro", cursive;
+}
+
+.home-jamon h2 {
+    display: grid;
+    margin: 0;
+    font-size: clamp(3rem, 7.2vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -.065em;
+    line-height: .92;
+    text-shadow: 4px 5px 0 var(--color-yellow);
+}
+
+.home-jamon-description {
+    max-width: 43ch;
+    margin: 1.5rem 0 1.15rem;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+.home-jamon-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.home-jamon-ingredients li {
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: .35rem .65rem;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.home-jamon-ingredients li:last-child {
+    background: var(--color-yellow);
+}
+
+.home-jamon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.home-jamon-actions strong {
+    color: var(--color-red);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+}
+
+.home-jamon-order {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .8rem 1.2rem;
+    border: 3px solid var(--color-gray-dark);
+    border-radius: 999px;
+    background: var(--color-red);
+    box-shadow: 5px 6px 0 var(--color-gray-dark);
+    color: var(--color-bg);
+    font-size: .85rem;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.home-jamon-signoff {
+    margin: 1.35rem 0 0;
+    font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+}
+
+@media (max-width: 700px) {
+    .home-jamon-layout { grid-template-columns: minmax(0, 1fr); }
+    .home-jamon-photos { width: min(100%, 490px); margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-jamon .journal-polaroid:hover { transform: rotate(var(--tilt)); }
+}
