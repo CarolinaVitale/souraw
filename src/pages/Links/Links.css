@@ -267,8 +267,7 @@
 
 .souraw-links-social-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    grid-template-columns: 1fr;
 }
 
 .souraw-links-social-grid a {
@@ -375,17 +374,12 @@
         font-size: 18px;
     }
 
-    .souraw-links-social-grid {
-        gap: 16px;
-    }
-
     .souraw-links-social-grid a {
         gap: 8px;
     }
 }
 
-/* Phone: compact top so ORDERS and Amazon show up with little scrolling
-   (MUNBYN stays first). Rows keep at least 48px to tap. */
+/* Keep the first cards close to the intro on phones. */
 @media (max-width: 480px) {
     .souraw-links-page { padding-top: 112px; }
     .souraw-links-masthead { margin-bottom: 16px; }
